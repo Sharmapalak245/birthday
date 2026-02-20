@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navya's Moments 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffb6f0, #ffcce6, #ffd6f5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            padding: 40px;
+            transition: 0.4s ease;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .blur {
+            filter: blur(8px);
+            pointer-events: none;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 182, 193, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.4s ease;
+        }
+
+        .overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .caption {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 25px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8rem;
+            color: #ff1493;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .caption small {
+            display: block;
+            margin-top: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        @media(max-width: 768px){
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 500px){
+            .gallery {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="gallery" id="gallery">
+        <img src="image/1.jpeg" onclick="showCaption('Her smile can melt hearts 💖')">
+        <img src="image/2.jpeg" onclick="showCaption('Queen energy everywhere she goes 👑')">
+        <img src="image/3.jpeg" onclick="showCaption('Cutest chaos I know 😜✨')">
+        <img src="image/4.jpeg" onclick="showCaption('Pink was made for her 🎀')">
+        <img src="image/5.jpeg" onclick="showCaption('Main character vibes always 🌸')">
+    </div>
+
+    <div class="overlay" id="overlay" onclick="hideCaption()">
+        <div class="caption" id="captionBox">
+            Caption here
+            <small>(Click to close)</small>
+        </div>
+    </div>
+
+    <script>
+        function showCaption(text) {
+            document.getElementById("captionBox").innerHTML = text + "<small>(Click to close)</small>";
+            document.getElementById("overlay").classList.add("active");
+            document.getElementById("gallery").classList.add("blur");
+        }
+
+        function hideCaption() {
+            document.getElementById("overlay").classList.remove("active");
+            document.getElementById("gallery").classList.remove("blur");
+        }
+    </script>
+
+</body>
+</html>

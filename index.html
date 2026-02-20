@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday Navu 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9ecf, #ffc0e6, #ffb6f0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+            max-width: 800px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            color: #ff1493;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #d63384;
+            margin-top: 10px;
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 22px;
+            animation: float 6s infinite ease-in;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            background-color: #ff1493;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #e60073;
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hearts">
+        <div class="heart" style="left:10%; animation-delay: 0s;">💖</div>
+        <div class="heart" style="left:30%; animation-delay: 2s;">💗</div>
+        <div class="heart" style="left:50%; animation-delay: 4s;">💘</div>
+        <div class="heart" style="left:70%; animation-delay: 1s;">💕</div>
+        <div class="heart" style="left:90%; animation-delay: 3s;">💞</div>
+    </div>
+
+    <div class="container">
+        <h1>Happy Birthday Navu Baby Girl 🎀</h1>
+        <p>The big boobs, small waist were made to destroy male's ego 💅✨</p>
+
+        <!-- This button opens the second page -->
+        <button onclick="goToSecondPage()">
+            Click Me 💕
+        </button>
+    </div>
+
+    <script>
+        function goToSecondPage() {
+            window.location.href = "2nd.html";
+        }
+    </script>
+
+</body>
+</html>
